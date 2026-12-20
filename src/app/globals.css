@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-safe-500: #10b981;
+  --color-safe-600: #059669;
+
+  --font-sans: var(--font-geist-sans), 'Inter', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: #f4f7f9;
+  --foreground: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.86);
+  --card-solid: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.09);
+  --input-bg: rgba(248, 250, 252, 0.92);
+  --text-muted: #64748b;
+  --grid-line: rgba(15, 23, 42, 0.035);
+  --glow-a: rgba(16, 185, 129, 0.10);
+  --glow-b: rgba(14, 165, 233, 0.09);
+}
+
+.dark {
+  --background: #060911;
+  --foreground: #f1f5f9;
+  --card-bg: rgba(13, 20, 34, 0.76);
+  --card-solid: #0d1422;
+  --card-border: rgba(148, 163, 184, 0.14);
+  --input-bg: rgba(8, 13, 23, 0.75);
+  --text-muted: #94a3b8;
+  --grid-line: rgba(56, 189, 248, 0.045);
+  --glow-a: rgba(16, 185, 129, 0.15);
+  --glow-b: rgba(14, 165, 233, 0.13);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Ambient Cyber-Financial Grid + Radial Mesh Backdrop */
+.snakecat-backdrop {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 18% -10%, var(--glow-a), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 85% 5%, var(--glow-b), transparent 60%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 12px 40px -12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.snakecat-console {
+  background: var(--card-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(16, 185, 129, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Animated Scanning Laser Beam */
+@keyframes laserSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.scan-laser-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-laser-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 185, 129, 0.75),
+    rgba(14, 165, 233, 0.85),
+    transparent
+  );
+  animation: laserSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Animated SVG Graph Connection Flow */
+@keyframes edgeFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.graph-edge-animated {
+  stroke-dasharray: 7 7;
+  animation: edgeFlow 1.2s linear infinite;
+}
+
+/* Subtle Pulse Halo for High-Risk Nodes */
+@keyframes pulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.malicious-pulse {
+  animation: pulseRing 2.4s ease-in-out infinite;
+}
